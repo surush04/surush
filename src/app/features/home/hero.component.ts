@@ -9,7 +9,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { ArrowDown, ArrowRight, Briefcase, LucideAngularModule, MapPin, Send } from 'lucide-angular';
+import { ArrowDown, ArrowRight, LucideAngularModule, MapPin, Send } from 'lucide-angular';
 import { MagneticDirective } from '../../core/directives/magnetic.directive';
 import { AnimationService } from '../../core/services/animation.service';
 import { LanguageService } from '../../core/services/language.service';
@@ -31,7 +31,7 @@ export class HeroComponent {
   readonly first = 'SURUSHI'.split('');
   readonly last = 'QALANDAR'.split('');
   readonly profile = PROFILE;
-  readonly icons = { ArrowRight, ArrowDown, Send, MapPin, Briefcase };
+  readonly icons = { ArrowRight, ArrowDown, Send, MapPin };
 
   private readonly root = viewChild.required<ElementRef<HTMLElement>>('root');
   private ctx?: gsap.Context;

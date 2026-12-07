@@ -293,32 +293,6 @@
     }
   }
 
-  &--card {
-    bottom: 8%;
-    left: -6%;
-    animation-delay: -4s;
-
-    small {
-      display: block;
-      font-size: 10px;
-      font-family: var(--font-mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 500;
-    }
-  }
-
-  &__icon {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--grad);
-    color: #fff;
-  }
-
   /* Pure CSS 3D cube */
   &--cube {
     top: 2%;
@@ -427,12 +401,6 @@
     right: -8%;
   }
 
-  .float--card {
-    top: 36%;
-    bottom: auto;
-    left: -8%;
-  }
-
   .copy {
     display: flex;
     flex-direction: column;
@@ -482,10 +450,6 @@
   .float {
     padding: 9px 12px;
     font-size: 12px;
-  }
-
-  .float--card {
-    left: -4%;
   }
 
   .float--cube {
