@@ -1,0 +1,187 @@
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <!-- Animated background -->
+  <div class="contact__bg" aria-hidden="true">
+    <span class="blob blob--a"></span>
+    <span class="blob blob--b"></span>
+    <span class="blob blob--c"></span>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="container contact__grid">
+    <!-- Left: pitch + details -->
+    <div class="info">
+      <div class="section-head" appReveal>
+        <span class="eyebrow"><span class="num">06</span> {{ t().contact.eyebrow }}</span>
+        <h2 id="contact-title" class="section-title">
+          {{ t().contact.titleA }}
+          <span class="gradient-text">{{ t().contact.titleB }}</span>
+        </h2>
+        <p class="section-lead">{{ t().contact.lead }}</p>
+      </div>
+
+      <div class="persona" appReveal>
+        <div class="persona__photo">
+          <svg class="persona__orbit" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" />
+            <circle cx="100" cy="4" r="4" class="dot" />
+          </svg>
+          <div class="persona__img">
+            <app-portrait variant="contact" sizes="(max-width: 768px) 30vw, 12vw" />
+          </div>
+        </div>
+        <div>
+          <p class="persona__name">{{ profile.fullName }}</p>
+          <p class="persona__role">{{ t().hero.role }} · {{ t().contact.locationValue }}</p>
+        </div>
+      </div>
+
+      <ul class="details" appReveal="stagger">
+        <li class="detail glass">
+          <span class="detail__icon"><lucide-icon [img]="icons.Mail" [size]="18" /></span>
+          <div class="detail__body">
+            <span class="detail__label">{{ t().contact.email }}</span>
+            <a [href]="'mailto:' + profile.email" class="detail__value">{{ profile.email }}</a>
+          </div>
+          <button
+            type="button"
+            class="copy"
+            (click)="copyEmail()"
+            [class.is-done]="copyState() === 'copied'"
+            [attr.aria-label]="t().contact.copy"
+          >
+            @if (copyState() === 'copied') {
+              <lucide-icon [img]="icons.Check" [size]="16" />
+            } @else {
+              <lucide-icon [img]="icons.Copy" [size]="16" />
+            }
+            <span class="copy__tip" aria-live="polite">
+              @switch (copyState()) {
+                @case ('copied') { {{ t().contact.copied }} }
+                @case ('failed') { {{ t().contact.copyFailed }} }
+                @default { {{ t().contact.copy }} }
+              }
+            </span>
+          </button>
+        </li>
+        <li class="detail glass">
+          <span class="detail__icon"><lucide-icon [img]="icons.Phone" [size]="18" /></span>
+          <div class="detail__body">
+            <span class="detail__label">{{ t().contact.phone }}</span>
+            <a [href]="profile.phoneHref" class="detail__value">{{ profile.phone }}</a>
+          </div>
+        </li>
+        <li class="detail glass">
+          <span class="detail__icon detail__icon--tg"><lucide-icon [img]="icons.Send" [size]="18" /></span>
+          <div class="detail__body">
+            <span class="detail__label">{{ t().contact.telegram }}</span>
+            <a [href]="profile.telegramUrl" target="_blank" rel="noopener" class="detail__value">{{ profile.telegram }}</a>
+          </div>
+          <a class="tg-btn" [href]="profile.telegramUrl" target="_blank" rel="noopener" appMagnetic>
+            {{ t().contact.openTelegram }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: form -->
+    <form class="form glass" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal="scale">
+      <h3 class="form__title">{{ t().contact.form.title }}</h3>
+
+      <div class="field" [class.has-error]="showError('name')">
+        <label for="cf-name">{{ t().contact.form.name }}</label>
+        <input
+          id="cf-name"
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          [placeholder]="t().contact.form.namePh"
+          [attr.aria-invalid]="showError('name')"
+          [attr.aria-describedby]="showError('name') ? 'cf-name-err' : null"
+        />
+        @if (showError('name')) {
+          <p class="field__error" id="cf-name-err">{{ errorFor('name') }}</p>
+        }
+      </div>
+
+      <div class="field" [class.has-error]="showError('email')">
+        <label for="cf-email">{{ t().contact.form.email }}</label>
+        <input
+          id="cf-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          inputmode="email"
+          [placeholder]="t().contact.form.emailPh"
+          [attr.aria-invalid]="showError('email')"
+          [attr.aria-describedby]="showError('email') ? 'cf-email-err' : null"
+        />
+        @if (showError('email')) {
+          <p class="field__error" id="cf-email-err">{{ errorFor('email') }}</p>
+        }
+      </div>
+
+      <div class="field" [class.has-error]="showError('message')">
+        <label for="cf-message">{{ t().contact.form.message }}</label>
+        <textarea
+          id="cf-message"
+          rows="5"
+          formControlName="message"
+          [placeholder]="t().contact.form.messagePh"
+          [attr.aria-invalid]="showError('message')"
+          [attr.aria-describedby]="showError('message') ? 'cf-message-err' : null"
+        ></textarea>
+        @if (showError('message')) {
+          <p class="field__error" id="cf-message-err">{{ errorFor('message') }}</p>
+        }
+      </div>
+
+      <fieldset class="channels">
+        <legend>{{ t().contact.form.channel }}</legend>
+        <div class="channels__opts" role="radiogroup">
+          <button
+            type="button"
+            role="radio"
+            class="channel channel--tg"
+            [class.is-active]="channel() === 'telegram'"
+            [attr.aria-checked]="channel() === 'telegram'"
+            (click)="channel.set('telegram')"
+          >
+            <span class="channel__icon"><lucide-icon [img]="icons.Send" [size]="16" /></span>
+            <span class="channel__text">
+              <b>Telegram</b>
+              <small>{{ profile.telegram }}</small>
+            </span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            class="channel channel--wa"
+            [class.is-active]="channel() === 'whatsapp'"
+            [attr.aria-checked]="channel() === 'whatsapp'"
+            (click)="channel.set('whatsapp')"
+          >
+            <span class="channel__icon"><lucide-icon [img]="icons.MessageCircle" [size]="16" /></span>
+            <span class="channel__text">
+              <b>WhatsApp</b>
+              <small>{{ profile.phone }}</small>
+            </span>
+          </button>
+        </div>
+      </fieldset>
+
+      <button
+        type="submit"
+        class="btn btn--primary form__submit"
+        [class.form__submit--wa]="channel() === 'whatsapp'"
+        appMagnetic="0.2"
+      >
+        {{ channel() === 'whatsapp' ? t().contact.form.submitWhatsapp : t().contact.form.submitTelegram }}
+        <lucide-icon [img]="channel() === 'whatsapp' ? icons.MessageCircle : icons.Send" [size]="16" />
+      </button>
+
+      <p class="form__note" role="status">
+        {{ composed() ? t().contact.form.opened : t().contact.form.note }}
+      </p>
+    </form>
+  </div>
+</section>

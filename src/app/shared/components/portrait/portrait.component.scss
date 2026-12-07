@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 15%, #1c2650 0%, #0d1224 55%, #080b14 100%);
+
+  img {
+    object-fit: cover;
+    object-position: 62% 22%;
+    transition: transform 1.2s var(--ease-out), filter 0.8s var(--ease-out);
+  }
+
+  /* Hero: tall arch with cinematic grading */
+  &--hero {
+    border-radius: 999px 999px 36px 36px;
+
+    img {
+      filter: contrast(1.06) saturate(1.05);
+    }
+  }
+
+  /* About: editorial card, monochrome → colour on hover */
+  &--about {
+    border-radius: var(--radius-lg);
+
+    img {
+      object-position: 50% 30%;
+      filter: grayscale(0.35) contrast(1.05);
+    }
+
+    &:hover img {
+      filter: grayscale(0) contrast(1.04);
+      transform: scale(1.04);
+    }
+  }
+
+  /* Work: wide cinematic card */
+  &--work {
+    border-radius: var(--radius-lg);
+
+    img {
+      object-position: 50% 12%;
+    }
+  }
+
+  /* Contact: circular crop */
+  &--contact {
+    border-radius: 50%;
+
+    img {
+      object-position: 50% 30%;
+    }
+  }
+}
+
+/* Colour grading: blue from the left, violet from the right (rim-light feel) */
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(71, 123, 255, 0.32) 0%, transparent 30%),
+    linear-gradient(260deg, rgba(139, 92, 246, 0.34) 0%, transparent 32%),
+    linear-gradient(0deg, rgba(8, 11, 20, 0.55) 0%, transparent 38%);
+  mix-blend-mode: screen;
+
+  .frame--about & {
+    background: linear-gradient(0deg, rgba(8, 11, 20, 0.5) 0%, transparent 45%);
+    mix-blend-mode: normal;
+  }
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #6f8dff;
+  background:
+    radial-gradient(60% 50% at 30% 20%, rgba(71, 123, 255, 0.35), transparent 70%),
+    radial-gradient(60% 50% at 80% 80%, rgba(139, 92, 246, 0.35), transparent 70%),
+    #0d1224;
+
+  .silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 78%;
+    transform: translateX(-50%);
+  }
+
+  .mono {
+    position: absolute;
+    top: 14%;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: rgba(245, 247, 255, 0.18);
+  }
+
+  .frame--contact & .mono {
+    display: none;
+  }
+}

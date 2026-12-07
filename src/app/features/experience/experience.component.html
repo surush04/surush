@@ -1,0 +1,56 @@
+<section class="section experience" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow"><span class="num">02</span> {{ t().experience.eyebrow }}</span>
+      <h2 id="experience-title" class="section-title">{{ t().experience.title }}</h2>
+      <p class="section-lead">{{ t().experience.lead }}</p>
+    </div>
+
+    <div class="timeline" #timeline>
+      <div class="rail" aria-hidden="true"><span class="rail__fill"></span></div>
+      <ol class="entries">
+
+      @for (item of items; track item.key; let i = $index) {
+        @let tr = t().experience.items[item.key];
+        <li class="entry" [class.is-current]="item.current">
+          <span class="node" aria-hidden="true"></span>
+
+          <article class="card glass" appReveal="scale" appTilt="4">
+            <span class="card__glow" aria-hidden="true"></span>
+            <span class="card__index" aria-hidden="true">0{{ i + 1 }}</span>
+
+            <header class="card__head">
+              <div>
+                <p class="card__period">
+                  <lucide-icon [img]="icons.Calendar" [size]="14" />
+                  {{ tr.period }}
+                </p>
+                <h3 class="card__company">{{ item.company }}</h3>
+                <p class="card__role">{{ tr.role }}</p>
+              </div>
+              @if (item.current) {
+                <span class="badge"><i aria-hidden="true"></i>{{ t().experience.current }}</span>
+              }
+            </header>
+
+            <ul class="points">
+              @for (point of tr.points; track $index) {
+                <li>
+                  <span class="points__icon" aria-hidden="true"><lucide-icon [img]="icons.Check" [size]="13" /></span>
+                  {{ point }}
+                </li>
+              }
+            </ul>
+
+            <ul class="stack" aria-label="Stack">
+              @for (s of item.stack; track s) {
+                <li class="chip">{{ s }}</li>
+              }
+            </ul>
+          </article>
+        </li>
+      }
+      </ol>
+    </div>
+  </div>
+</section>

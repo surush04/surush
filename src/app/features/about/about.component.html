@@ -1,0 +1,94 @@
+<section class="section about" id="about" #root aria-labelledby="about-title">
+  <div class="ghost" aria-hidden="true">BEYOND&nbsp;THE&nbsp;CODE&nbsp;—&nbsp;BEYOND&nbsp;THE&nbsp;CODE</div>
+
+  <div class="container about__grid">
+    <!-- Portrait composition -->
+    <div class="media" appReveal="left">
+      <div class="media__frame" aria-hidden="true"></div>
+      <div class="media__photo" appTilt="6">
+        <app-portrait variant="about" sizes="(max-width: 900px) 80vw, 30vw" />
+      </div>
+
+      <svg class="media__badge" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <path id="badge-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+        </defs>
+        <circle cx="100" cy="100" r="96" class="badge-bg" />
+        <text>
+          <textPath href="#badge-circle">FRONTEND DEVELOPER · ANGULAR · REACT · TYPESCRIPT ·</textPath>
+        </text>
+      </svg>
+      <span class="media__badge-core" aria-hidden="true">SQ</span>
+
+      <div class="media__sticker glass" aria-hidden="true">
+        <b class="accent-text">3+</b>
+        <span>{{ t().about.facts.experience }}</span>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <div class="story">
+      <div class="section-head" appReveal>
+        <span class="eyebrow"><span class="num">01</span> {{ t().about.eyebrow }}</span>
+        <h2 id="about-title" class="section-title">
+          <span class="gradient-text">{{ t().about.title }}</span>
+        </h2>
+      </div>
+
+      <div class="story__text" appReveal="stagger">
+        @for (p of t().about.paragraphs; track $index; let first = $first) {
+          <p [class.lead]="first">{{ p }}</p>
+        }
+      </div>
+
+      <dl class="facts" appReveal="stagger">
+        <div class="fact glass">
+          <dt><lucide-icon [img]="icons.MapPin" [size]="16" /> {{ t().about.facts.location }}</dt>
+          <dd>{{ t().about.facts.locationValue }}</dd>
+        </div>
+        <div class="fact glass">
+          <dt><lucide-icon [img]="icons.Clock" [size]="16" /> {{ t().about.facts.experience }}</dt>
+          <dd>{{ t().about.facts.experienceValue }}</dd>
+        </div>
+        <div class="fact glass">
+          <dt><lucide-icon [img]="icons.Briefcase" [size]="16" /> {{ t().about.facts.company }}</dt>
+          <dd>MDO Furuz</dd>
+        </div>
+        <div class="fact fact--langs glass">
+          <dt><lucide-icon [img]="icons.Languages" [size]="16" /> {{ t().about.facts.languages }}</dt>
+          <dd>
+            <ul>
+              @for (l of t().about.languages; track $index) {
+                <li>
+                  <b>{{ l.name }}</b>
+                  @if (l.level) {
+                    <span>{{ l.level }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Journey timeline -->
+  <div class="container">
+    <div class="journey" appReveal>
+      <h3 class="journey__title">{{ t().about.journeyTitle }}</h3>
+      <div class="journey__track">
+      <div class="journey__line" aria-hidden="true"><span></span></div>
+      <ol class="journey__steps">
+        @for (step of t().about.journey; track $index; let i = $index; let last = $last) {
+          <li [class.is-now]="last">
+            <span class="journey__dot" aria-hidden="true"></span>
+            <span class="journey__label">{{ step.label }}</span>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>

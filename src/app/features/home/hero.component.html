@@ -1,0 +1,114 @@
+<section class="hero" id="home" #root aria-labelledby="hero-title">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+    <!-- Copy -->
+    <div class="copy">
+      <p class="hello" data-intro>
+        <span class="pulse" aria-hidden="true"></span>
+        {{ t().hero.greeting }}
+      </p>
+
+      <h1 id="hero-title" class="name" [attr.aria-label]="profile.fullName">
+        <span class="name__line" aria-hidden="true">
+          @for (c of first; track $index) {
+            <span class="char">{{ c }}</span>
+          }
+        </span>
+        <span class="name__line name__line--outline" aria-hidden="true">
+          @for (c of last; track $index) {
+            <span class="char">{{ c }}</span>
+          }
+        </span>
+      </h1>
+
+      <p class="role" data-intro>
+        <span class="accent-text">{{ t().hero.role }}</span>
+      </p>
+
+      <ul class="stack" data-intro aria-label="Angular, React.js, TypeScript">
+        <li>Angular</li>
+        <li aria-hidden="true" class="sep">/</li>
+        <li>React.js</li>
+        <li aria-hidden="true" class="sep">/</li>
+        <li>TypeScript</li>
+      </ul>
+
+      <p class="desc" data-intro>{{ t().hero.description }}</p>
+
+      <div class="ctas" data-intro>
+        <a class="btn btn--primary" href="#projects" (click)="scrollTo('projects', $event)" appMagnetic data-cursor="View">
+          {{ t().hero.ctaWork }}
+          <lucide-icon [img]="icons.ArrowRight" [size]="18" />
+        </a>
+        <a class="btn btn--ghost" href="#contact" (click)="scrollTo('contact', $event)" appMagnetic>
+          {{ t().hero.ctaContact }}
+          <lucide-icon [img]="icons.Send" [size]="16" />
+        </a>
+      </div>
+
+      <dl class="stats" data-intro>
+        <div>
+          <dt>{{ t().hero.experience }}</dt>
+          <dd><span class="accent-text">3+</span></dd>
+        </div>
+        <div>
+          <dt>{{ t().hero.company }}</dt>
+          <dd>MDO Furuz</dd>
+        </div>
+        <div>
+          <dt><lucide-icon [img]="icons.MapPin" [size]="13" /> {{ t().about.facts.location }}</dt>
+          <dd>{{ t().hero.location }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Visual -->
+    <div class="visual">
+      <div class="halo" data-depth="0.2" aria-hidden="true"></div>
+
+      <svg class="orbit" data-depth="0.35" viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="orbit-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#477BFF" />
+            <stop offset="1" stop-color="#8B5CF6" />
+          </linearGradient>
+        </defs>
+        <circle cx="250" cy="250" r="240" class="orbit__dash" />
+        <circle cx="250" cy="250" r="200" class="orbit__line" />
+        <circle cx="250" cy="10" r="5" fill="#477BFF" class="orbit__dot" />
+      </svg>
+
+      <div class="portrait-wrap">
+        <div class="portrait-inner">
+          <app-portrait variant="hero" [priority]="true" sizes="(max-width: 900px) 80vw, 34vw" />
+        </div>
+        <div class="rim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Floating 3D glass elements -->
+      <div class="float float--code glass" data-depth="0.9" aria-hidden="true">
+        <span class="kw">&lt;</span>Angular<span class="kw"> /&gt;</span>
+      </div>
+      <div class="float float--ts glass" data-depth="1.2" aria-hidden="true">
+        <span class="ts">TS</span>
+        <span>TypeScript</span>
+      </div>
+      <div class="float float--card glass" data-depth="0.6" aria-hidden="true">
+        <span class="float__icon"><lucide-icon [img]="icons.Briefcase" [size]="16" /></span>
+        <span>
+          <small>{{ t().hero.company }}</small>
+          <b>MDO Furuz</b>
+        </span>
+      </div>
+      <div class="float float--cube" data-depth="1.5" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" (click)="scrollTo('about', $event)">
+    <span>{{ t().hero.scroll }}</span>
+    <i aria-hidden="true"><lucide-icon [img]="icons.ArrowDown" [size]="14" /></i>
+  </a>
+</section>

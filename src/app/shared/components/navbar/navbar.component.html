@@ -1,0 +1,95 @@
+<header class="nav" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <nav class="nav__bar glass" aria-label="Primary">
+    <a class="nav__logo" href="#home" (click)="go($event, 'home')" aria-label="Surushi Qalandar — Home">
+      <span class="nav__logo-mark">SQ</span>
+    </a>
+
+    <ul class="nav__links">
+      @for (item of items; track item.id) {
+        <li>
+          <a
+            [href]="'#' + item.id"
+            [class.is-active]="active() === item.id"
+            [attr.aria-current]="active() === item.id ? 'true' : null"
+            (click)="go($event, item.id)"
+          >
+            {{ t().nav[item.id] }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <div class="nav__actions">
+      <div class="lang" role="group" [attr.aria-label]="t().a11y.language">
+        @for (l of language.languages; track l.code) {
+          <button
+            type="button"
+            [class.is-active]="language.lang() === l.code"
+            [attr.aria-pressed]="language.lang() === l.code"
+            [attr.lang]="l.htmlLang"
+            (click)="language.set(l.code)"
+          >
+            {{ l.label }}
+          </button>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? t().a11y.toLight : t().a11y.toDark"
+      >
+        <span class="theme-icon" [class.is-light]="theme.theme() === 'light'">
+          <lucide-icon [img]="icons.Moon" [size]="18" class="moon" />
+          <lucide-icon [img]="icons.Sun" [size]="18" class="sun" />
+        </span>
+      </button>
+
+      <a class="btn btn--primary nav__cta" href="#contact" (click)="go($event, 'contact')" appMagnetic>
+        {{ t().nav.cta }}
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn nav__burger"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? t().a11y.closeMenu : t().a11y.openMenu"
+      >
+        <span class="burger" [class.is-open]="menuOpen()"><i></i><i></i></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile" id="mobile-menu" [class.is-open]="menuOpen()" [attr.aria-hidden]="!menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <div class="mobile__bg"></div>
+    <ul class="mobile__links">
+      @for (item of items; track item.id; let i = $index) {
+        <li [style.--i]="i">
+          <a [href]="'#' + item.id" [class.is-active]="active() === item.id" (click)="go($event, item.id)">
+            <span class="mobile__num">0{{ i + 1 }}</span>
+            {{ t().nav[item.id] }}
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="mobile__foot">
+      <div class="lang lang--lg" role="group" [attr.aria-label]="t().a11y.language">
+        @for (l of language.languages; track l.code) {
+          <button
+            type="button"
+            [class.is-active]="language.lang() === l.code"
+            [attr.aria-pressed]="language.lang() === l.code"
+            (click)="language.set(l.code)"
+          >
+            {{ l.label }}
+          </button>
+        }
+      </div>
+      <a class="mobile__mail" href="mailto:qalandarshosurush@gmail.com">qalandarshosurush&#64;gmail.com</a>
+    </div>
+  </div>
+</header>

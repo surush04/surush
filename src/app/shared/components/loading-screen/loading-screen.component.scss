@@ -1,0 +1,110 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  &__panel {
+    position: absolute;
+    inset: 0;
+
+    &--a {
+      background: linear-gradient(120deg, #477bff, #8b5cf6);
+    }
+
+    &--b {
+      background: radial-gradient(circle at 50% 40%, #121a33 0%, #080b14 70%);
+    }
+  }
+
+  &__content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 26px;
+    color: #f5f7ff;
+  }
+
+  &__logo {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    display: grid;
+    place-items: center;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+
+    span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      background: linear-gradient(120deg, #9fb6ff, #c4a8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__stroke {
+    fill: none;
+    stroke: url(#lg);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    filter: drop-shadow(0 0 12px rgba(71, 123, 255, 0.6));
+  }
+
+  &__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #929bb0;
+  }
+
+  &__count {
+    min-width: 4ch;
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: #f5f7ff;
+    letter-spacing: 0.04em;
+
+    small {
+      color: #929bb0;
+      margin-left: 2px;
+    }
+  }
+
+  &__bar {
+    width: min(280px, 60vw);
+    height: 2px;
+    background: rgba(245, 247, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #477bff, #8b5cf6);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
